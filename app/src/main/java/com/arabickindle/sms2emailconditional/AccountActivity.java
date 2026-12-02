@@ -48,7 +48,8 @@ public class AccountActivity extends AppCompatActivity {
 
     private Prefs prefs;
     private Provider current;
-    private TextInputEditText user, pass, to, host, port;
+    private TextInputEditText user, pass, to, host, port, fromName;
+    private com.google.android.material.materialswitch.MaterialSwitch numbered;
     private ChipGroup security;
 
     @Override protected void onCreate(Bundle b) {
@@ -59,6 +60,8 @@ public class AccountActivity extends AppCompatActivity {
         prefs = new Prefs(this);
         user = findViewById(R.id.user); pass = findViewById(R.id.pass); to = findViewById(R.id.to);
         host = findViewById(R.id.host); port = findViewById(R.id.port); security = findViewById(R.id.security);
+        fromName = findViewById(R.id.fromName); numbered = findViewById(R.id.numbered);
+        fromName.setText(prefs.fromName()); numbered.setChecked(prefs.numberSubjects());
 
         for (int i = 0; i < SECURITY.length; i++) {
             Chip c = (Chip) getLayoutInflater().inflate(R.layout.chip_choice, security, false);
@@ -134,7 +137,8 @@ public class AccountActivity extends AppCompatActivity {
         if (password.isEmpty() && prefs.password().isEmpty()) { require(pass); return; }
         if (txt(to).isEmpty()) to.setText(txt(user));
         if (txt(host).isEmpty()) { findViewById(R.id.advanced).setVisibility(View.VISIBLE); require(host); return; }
-        String h = txt(host), u = txt(user), t = txt(to), sec = selectedSecurity();
+        String h = txt(host), u = txt(user), t = txt(to), sec = selectedSecurity(), fn = txt(fromName);
+        boolean num = numbered.isChecked();
         int pt;
         try { pt = Integer.parseInt(txt(port)); } catch (NumberFormatException e) { pt = 465; }
         String pw = password.isEmpty() ? prefs.password() : password.replace(" ", "");
@@ -145,13 +149,14 @@ public class AccountActivity extends AppCompatActivity {
         Handler main = new Handler(Looper.getMainLooper());
         Executors.newSingleThreadExecutor().execute(() -> {
             String error = null;
-            try { Mailer.send(h, portF, sec, u, pw, t, getString(R.string.test_subject), getString(R.string.test_body)); }
+            try { Mailer.send(h, portF, sec, u, pw, fn, t, getString(R.string.test_subject), getString(R.string.test_body)); }
             catch (Exception e) { error = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage(); }
             String err = error;
             main.post(() -> {
                 progress.setVisibility(View.GONE); save.setEnabled(true);
                 Runnable store = () -> {
                     prefs.saveAccount(current.id, h, portF, sec, u, password.isEmpty() ? null : pw, t);
+                    prefs.setFromName(fn); prefs.setNumberSubjects(num);
                     SendWorker.enqueue(this);
                 };
                 if (err == null) {

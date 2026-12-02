@@ -92,4 +92,8 @@
     <string name="mail_subject">SMS from %1$s</string>
     <string name="mail_footer">Forwarded by SMS 2 Email · from %1$s · %2$s</string>
     <string name="err_no_account">Email account not set up</string>
+    <string name="from_name">Sender name (optional)</string>
+    <string name="from_name_help">Shown as the sender in your inbox, e.g. \"Office SMS\".</string>
+    <string name="numbered">Number each email subject</string>
+    <string name="numbered_help">Adds [#1], [#2] … up to [#5000], then starts again, so Gmail shows every message separately instead of grouping them.</string>
 </resources>

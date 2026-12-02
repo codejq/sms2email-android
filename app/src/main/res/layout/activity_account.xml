@@ -32,6 +32,14 @@
                     android:layout_height="wrap_content" android:inputType="textPassword" android:singleLine="true" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="@string/from_name"
+                app:helperText="@string/from_name_help" app:helperTextEnabled="true">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/fromName" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="textPersonName|textCapWords" android:singleLine="true" />
+            </com.google.android.material.textfield.TextInputLayout>
+
             <TextView style="@style/CardTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="16dp" android:text="@string/step_to" />
             <com.google.android.material.textfield.TextInputLayout android:id="@+id/toBox"
@@ -41,6 +49,11 @@
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/to" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:inputType="textEmailAddress" android:singleLine="true" />
             </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/numbered" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/numbered" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/numbered_help"
+                android:textColor="@color/text_muted" android:textSize="12.5sp" />
 
             <com.google.android.material.button.MaterialButton android:id="@+id/advancedToggle" style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/advanced" />

@@ -16,10 +16,11 @@ public final class Mailer {
     private Mailer() { }
 
     public static void send(Prefs p, String to, String subject, String body) throws Exception {
-        send(p.host(), p.port(), p.security(), p.user(), p.password(), to, subject, body);
+        if (p.numberSubjects()) subject = "[#" + p.nextCounter() + "] " + subject;
+        send(p.host(), p.port(), p.security(), p.user(), p.password(), p.fromName(), to, subject, body);
     }
 
-    public static void send(String host, int port, String security, String user, String password,
+    public static void send(String host, int port, String security, String user, String password, String fromName,
                             String to, String subject, String body) throws Exception {
         Properties props = new Properties();
         props.put("mail.smtp.host", host);
@@ -42,7 +43,9 @@ public final class Mailer {
             }
         });
         MimeMessage m = new MimeMessage(session);
-        m.setFrom(new InternetAddress(user.contains("@") ? user : user + "@" + host));
+        String address = user.contains("@") ? user : user + "@" + host;
+        m.setFrom(fromName == null || fromName.trim().isEmpty() ? new InternetAddress(address)
+                : new InternetAddress(address, fromName.trim(), "UTF-8"));
         m.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
         m.setSubject(subject, "UTF-8");
         m.setText(body, "UTF-8");

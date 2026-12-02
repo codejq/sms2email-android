@@ -31,6 +31,23 @@ public final class Prefs {
     public boolean forwardAll() { return sp.getBoolean("forward_all", true); }
     public void setForwardAll(boolean v) { sp.edit().putBoolean("forward_all", v).apply(); }
 
+    /** Display name shown as the email sender (optional). */
+    public String fromName() { return sp.getString("from_name", ""); }
+    public void setFromName(String v) { sp.edit().putString("from_name", v).apply(); }
+
+    /** Adds "[#n]" to subjects (1..5000, then back to 1) so Gmail doesn't group them into one thread. */
+    public boolean numberSubjects() { return sp.getBoolean("number_subjects", false); }
+    public void setNumberSubjects(boolean v) { sp.edit().putBoolean("number_subjects", v).apply(); }
+
+    public static final int COUNTER_MAX = 5000;
+
+    public synchronized int nextCounter() {
+        int n = sp.getInt("counter", 0) + 1;
+        if (n > COUNTER_MAX) n = 1;
+        sp.edit().putInt("counter", n).commit();
+        return n;
+    }
+
     public boolean disclosureAccepted() { return sp.getBoolean("disclosure", false); }
     public void setDisclosureAccepted() { sp.edit().putBoolean("disclosure", true).apply(); }
 

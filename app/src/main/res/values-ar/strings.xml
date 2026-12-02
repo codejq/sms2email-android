@@ -92,4 +92,8 @@
     <string name="mail_subject">رسالة نصية من %1$s</string>
     <string name="mail_footer">حُوّلت بواسطة SMS 2 Email · من %1$s · %2$s</string>
     <string name="err_no_account">لم يتم إعداد حساب البريد</string>
+    <string name="from_name">اسم المرسل (اختياري)</string>
+    <string name="from_name_help">يظهر كاسم المرسل في صندوق بريدك، مثل «رسائل المكتب».</string>
+    <string name="numbered">ترقيم عنوان كل رسالة</string>
+    <string name="numbered_help">يضيف [#1] و[#2] … حتى [#5000] ثم يبدأ من جديد، حتى يعرض Gmail كل رسالة منفصلة بدل تجميعها.</string>
 </resources>
