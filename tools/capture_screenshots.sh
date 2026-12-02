@@ -12,7 +12,16 @@ for ime in $(adb shell ime list -s | tr -d '\r'); do adb shell ime disable "$ime
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; }
 type_() { adb shell input text "$(echo "$1" | sed 's/ /%s/g')"; }
 up() { adb shell input swipe 540 1700 540 700 300; sleep 1; }
-act() { adb shell am start -n "$PKG/.$1"; sleep 3; }
+home() { adb shell am start -n "$PKG/.MainActivity"; sleep 3; }
+act() {
+  case "$1" in
+    MainActivity) home ;;
+    AccountActivity) home; $UI tap-exact "Email account" ;;
+    RulesActivity) home; $UI tap-exact "Forwarding rules" ;;
+    LogActivity) home; $UI tap-exact "Activity" ;;
+  esac
+  sleep 3
+}
 
 adb shell screenrecord --bit-rate 4000000 --time-limit 178 /sdcard/demo.mp4 &
 sleep 2
