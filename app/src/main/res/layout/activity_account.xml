@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
     <include layout="@layout/toolbar" />
     <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
@@ -7,7 +8,7 @@
 
             <TextView style="@style/CardTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/step_provider" />
             <com.google.android.material.chip.ChipGroup android:id="@+id/providers" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:singleSelection="true" />
+                android:layout_height="wrap_content" android:layout_marginTop="8dp" app:singleSelection="true" />
 
             <TextView android:id="@+id/hint" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="10dp" android:background="#FDF3E1" android:padding="12dp"
@@ -26,7 +27,7 @@
             <com.google.android.material.textfield.TextInputLayout android:id="@+id/passBox"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="@string/app_password"
-                xmlns:app="http://schemas.android.com/apk/res-auto" app:endIconMode="password_toggle">
+                app:endIconMode="password_toggle">
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/pass" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:inputType="textPassword" android:singleLine="true" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -36,7 +37,7 @@
             <com.google.android.material.textfield.TextInputLayout android:id="@+id/toBox"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="@string/send_to"
-                android:helperText="@string/send_to_help" xmlns:app="http://schemas.android.com/apk/res-auto" app:helperTextEnabled="true">
+                app:helperText="@string/send_to_help" app:helperTextEnabled="true">
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/to" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:inputType="textEmailAddress" android:singleLine="true" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -56,7 +57,7 @@
                         android:layout_height="wrap_content" android:inputType="number" android:singleLine="true" />
                 </com.google.android.material.textfield.TextInputLayout>
                 <com.google.android.material.chip.ChipGroup android:id="@+id/security" android:layout_width="match_parent"
-                    android:layout_height="wrap_content" android:layout_marginTop="8dp" android:singleSelection="true" />
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp" app:singleSelection="true" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton android:id="@+id/save" android:layout_width="match_parent"
