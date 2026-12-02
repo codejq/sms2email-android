@@ -1,0 +1,1 @@
+Forward incoming SMS to Gmail, Outlook or any email, with rules by sender/text

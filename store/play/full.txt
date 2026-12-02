@@ -1,0 +1,20 @@
+SMS 2 Email forwards the SMS messages you receive to email, automatically, through your own email account – with rules that decide which message goes where.
+
+📧 Easy email setup
+Choose Gmail, Outlook / Hotmail, Yahoo, Zoho or any SMTP server, paste an app password, and send a test email. Step-by-step help is built in.
+
+🔀 Conditional rules
+Route messages by sender or by words in the text: bank OTPs to finance@, support requests to the help desk, everything else to you. Several addresses per rule are supported.
+
+🔋 Battery friendly (new in 3.0)
+No background service and no polling. Android wakes the app only when an SMS arrives; sending waits for the network and retries automatically.
+
+📋 Activity log
+See what was sent, what is waiting and what failed – and retry with one tap.
+
+🔒 Private
+• Only the SMS-receive permission: the app never reads your SMS inbox and never sends SMS.
+• Messages go directly from your phone to your own email provider – never to us.
+• Your password is encrypted on the device. No ads, no tracking.
+
+Ideal for businesses that receive customer SMS on a phone, for keeping a copy of important messages, or for reading SMS on your computer.
