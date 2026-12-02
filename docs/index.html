@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS 2 Email – forward incoming SMS to your email</title>
+<meta name="description" content="Forward incoming SMS to Gmail, Outlook or any email, with rules by sender or text.">
+<link rel="icon" href="icon.png">
+<style>
+  :root{--b:#1F4E79;--a:#F2A541;--t:#1C2530;--m:#5E6B78}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--t);background:#F5F6F8;line-height:1.6}
+  header{background:var(--b);color:#fff;text-align:center;padding:56px 20px 64px}
+  header img{width:104px;height:104px;border-radius:24px} h1{margin:14px 0 6px;font-size:2rem}
+  header p{margin:0 auto;max-width:560px;color:#D6E3F0;font-size:1.1rem}
+  .btns{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600}
+  .p{background:var(--a);color:#1C2530} .s{background:transparent;color:#fff;border:2px solid #D6E3F0}
+  main{max-width:960px;margin:0 auto;padding:40px 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid #E1E5EA;border-radius:16px;padding:20px}
+  .card h3{margin:0 0 6px;color:var(--b)} .card p{margin:0;color:var(--m)}
+  .shots{display:flex;gap:16px;overflow-x:auto;padding:24px 0} .shots img{height:420px;border-radius:16px;border:1px solid #E1E5EA}
+  footer{text-align:center;color:var(--m);padding:32px 20px;font-size:.9rem} footer a{color:var(--b)}
+</style>
+</head>
+<body>
+<header>
+  <img src="icon.png" alt="SMS 2 Email icon">
+  <h1>SMS 2 Email</h1>
+  <p>Forward incoming SMS to your email automatically, through your own Gmail, Outlook, Yahoo, Zoho or company mail account.</p>
+  <div class="btns">
+    <a class="btn p" href="https://play.google.com/store/apps/details?id=com.arabickindle.sms2emailconditional">Google Play</a>
+    <a class="btn s" href="privacy.html">Privacy policy</a>
+  </div>
+</header>
+<main>
+  <div class="grid">
+    <div class="card"><h3>Easy email setup</h3><p>Pick Gmail, Outlook, Yahoo or Zoho, paste an app password, and send a test email. Any SMTP server works too.</p></div>
+    <div class="card"><h3>Conditional rules</h3><p>Send bank OTPs to finance, support requests to the help desk: route by sender or by words in the message.</p></div>
+    <div class="card"><h3>Reliable</h3><p>Messages wait while you are offline and are sent when you're back online, with automatic retries and an activity log.</p></div>
+    <div class="card"><h3>Private</h3><p>Messages go straight from your phone to your email provider. No servers of ours, no ads, no tracking. Password encrypted on the device.</p></div>
+  </div>
+  <div class="shots" id="shots"></div>
+</main>
+<footer>© Quantum Billing, LLC (quantum-billing.com) · <a href="privacy.html">Privacy policy</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></footer>
+<script>
+  ['01','02','03','04'].forEach(n=>{const i=new Image();i.src='screenshots/'+n+'.png';i.alt='Screenshot';i.onload=()=>document.getElementById('shots').appendChild(i)});
+</script>
+</body>
+</html>

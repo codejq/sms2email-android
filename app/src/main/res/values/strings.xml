@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SMS 2 Email</string>
+    <string name="tagline">Forward incoming SMS to your email</string>
+    <string name="menu">Menu</string>
+    <string name="status_on">Forwarding is on</string>
+    <string name="status_off">Forwarding is off</string>
+    <string name="status_on_text">New SMS are sent to your email automatically.</string>
+    <string name="status_off_text">Turn on to start forwarding new SMS.</string>
+    <string name="status_need_account">Set up your email account first.</string>
+    <string name="email_account">Email account</string>
+    <string name="account_none">Not set up yet. Tap to choose Gmail, Outlook, Yahoo or any email server.</string>
+    <string name="account_summary">From %1$s\nTo %2$s</string>
+    <string name="rules">Forwarding rules</string>
+    <string name="rules_summary_all">Everything goes to your email · %1$d rules</string>
+    <string name="rules_summary_rules">Only messages that match a rule · %1$d rules</string>
+    <string name="log">Activity</string>
+    <string name="log_summary">%1$d sent · %2$d waiting · %3$d failed</string>
+    <string name="home_note">Only messages received after you turn on forwarding are sent. The app never reads your SMS inbox, never sends SMS, and sends email only through your own account. Your password is encrypted on this device.</string>
+
+    <string name="disclosure_title">Allow SMS 2 Email to receive SMS</string>
+    <string name="disclosure_text">To forward messages, SMS 2 Email reads the text and sender of each SMS you receive from now on, and sends it by email to the address(es) you choose, through the email account you set up.\n\nThe messages are not sent to us or to anyone else, and are not used for ads. You can turn forwarding off at any time.</string>
+    <string name="agree">Agree and continue</string>
+    <string name="not_now">Not now</string>
+    <string name="perm_denied">SMS permission is needed to forward messages.</string>
+    <string name="open_settings">Settings</string>
+
+    <string name="step_provider">1. Your email service</string>
+    <string name="step_login">2. Sign in</string>
+    <string name="step_to">3. Where to send the SMS</string>
+    <string name="your_email">Your email address</string>
+    <string name="app_password">App password</string>
+    <string name="password_keep">Leave empty to keep the saved password</string>
+    <string name="send_to">Send to email</string>
+    <string name="send_to_help">Can be the same address. Separate several with commas.</string>
+    <string name="advanced">Server settings</string>
+    <string name="smtp_server">SMTP server</string>
+    <string name="port">Port</string>
+    <string name="sec_ssl">SSL</string>
+    <string name="sec_starttls">STARTTLS</string>
+    <string name="sec_none">None</string>
+    <string name="test_and_save">Send test email and save</string>
+    <string name="testing">Sending a test email…</string>
+    <string name="test_ok">Test email sent to %1$s. Saved.</string>
+    <string name="test_failed">Could not send: %1$s</string>
+    <string name="save_anyway">Save anyway</string>
+    <string name="fill_required">Please fill in this field</string>
+    <string name="test_subject">SMS 2 Email is ready</string>
+    <string name="test_body">This test email confirms that SMS 2 Email can send through your account. New SMS will arrive like this.</string>
+
+    <string name="p_gmail">Gmail</string>
+    <string name="p_outlook">Outlook / Hotmail</string>
+    <string name="p_yahoo">Yahoo</string>
+    <string name="p_zoho">Zoho</string>
+    <string name="p_other">Other</string>
+    <string name="hint_gmail">Gmail needs an <b>App password</b>, not your normal password:\n1. Turn on 2-Step Verification in your Google Account.\n2. Open App passwords, create one named "SMS 2 Email".\n3. Paste the 16-letter password here.</string>
+    <string name="hint_outlook">Use your Outlook.com / Hotmail address. If 2-step verification is on, create an <b>App password</b> in your Microsoft account security settings and use it here.</string>
+    <string name="hint_yahoo">Yahoo needs an <b>App password</b>: Account security → Generate app password, then paste it here.</string>
+    <string name="hint_zoho">Use your Zoho Mail address. If two-factor authentication is on, create an <b>application-specific password</b> and use it here.</string>
+    <string name="hint_other">Enter your provider\'s SMTP settings under Server settings. Ask your email provider or IT team if unsure.</string>
+    <string name="link_gmail">Open Google App passwords</string>
+    <string name="link_outlook">Open Microsoft security settings</string>
+    <string name="link_yahoo">Open Yahoo account security</string>
+    <string name="link_zoho">Open Zoho security</string>
+
+    <string name="rules_intro">Rules send matching messages to a specific email. A message can match several rules. Leave a field empty to match anything; separate alternatives with commas.</string>
+    <string name="forward_all">Send messages that match no rule to my email</string>
+    <string name="add_rule">Add rule</string>
+    <string name="no_rules">No rules yet.</string>
+    <string name="rule_name">Rule name (e.g. Bank)</string>
+    <string name="rule_sender">From contains (number or name)</string>
+    <string name="rule_text">Message contains</string>
+    <string name="rule_email">Send to email</string>
+    <string name="rule_help">Example: From contains "BANK, 3434" and message contains "OTP" → finance@company.com</string>
+    <string name="rule_from">From: %1$s</string>
+    <string name="rule_contains">Contains: %1$s</string>
+    <string name="rule_any">any</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+
+    <string name="log_intro">Recent forwarded messages are kept on this device only (last 300).</string>
+    <string name="no_log">Nothing forwarded yet.</string>
+    <string name="retry_failed">Retry failed messages</string>
+    <string name="clear_log">Clear activity</string>
+    <string name="st_sent">Sent</string>
+    <string name="st_pending">Waiting</string>
+    <string name="st_failed">Failed</string>
+    <string name="to_line">To %1$s · %2$s</string>
+
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="mail_subject">SMS from %1$s</string>
+    <string name="mail_footer">Forwarded by SMS 2 Email · from %1$s · %2$s</string>
+    <string name="err_no_account">Email account not set up</string>
+</resources>
