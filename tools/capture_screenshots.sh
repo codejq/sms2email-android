@@ -13,7 +13,7 @@ adb shell ime list -s
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; }
 type_() { adb shell input text "$(echo "$1" | sed 's/ /%s/g')"; }
 up() { adb shell input swipe 540 1700 540 700 300; sleep 1; }
-home() { adb shell am start -n "$PKG/.MainActivity"; sleep 3; }
+home() { adb shell am start -f 0x10008000 -n "$PKG/.MainActivity"; sleep 3; }
 act() {
   case "$1" in
     MainActivity) home ;;
