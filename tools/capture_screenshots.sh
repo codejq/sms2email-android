@@ -8,7 +8,8 @@ UI="python3 tools/ui.py"
 adb install -r "$(find out -name '*.apk' | head -1)"
 adb shell settings put system screen_off_timeout 1800000
 # No soft keyboard: "input text" still types into the focused field.
-for ime in $(adb shell ime list -s | tr -d '\r'); do adb shell ime disable "$ime"; done
+for pkg in $(adb shell ime list -s | tr -d '\r' | cut -d/ -f1); do adb shell pm disable-user --user 0 "$pkg"; done
+adb shell ime list -s
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; }
 type_() { adb shell input text "$(echo "$1" | sed 's/ /%s/g')"; }
 up() { adb shell input swipe 540 1700 540 700 300; sleep 1; }
