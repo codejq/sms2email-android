@@ -30,12 +30,11 @@ act MainActivity; shot 01_home 4
 # Email account: Gmail guide (store screenshot), then the demo server.
 act AccountActivity; shot 02_account_gmail 2
 $UI tap-text "Other"; sleep 1
-$UI tap-edit 0; type_ "office@example.com"
-$UI tap-edit 1; type_ "app-password"
-$UI tap-edit 2; type_ "office@example.com"
-up
-$UI tap-edit 3; type_ "10.0.2.2"
-$UI tap-edit 4; for i in 1 2 3 4 5; do adb shell input keyevent KEYCODE_DEL; done; type_ "2525"
+$UI tap-id user; type_ "office@example.com"
+$UI tap-id pass; type_ "app-password"
+$UI tap-id to; type_ "office@example.com"
+$UI tap-id host; type_ "10.0.2.2"
+$UI tap-id port; for i in 1 2 3 4 5; do adb shell input keyevent KEYCODE_DEL; done; type_ "2525"
 up
 $UI tap-text "None"; sleep 1
 $UI tap-text "Send test email"; shot 03_test_ok 8
@@ -45,10 +44,10 @@ $UI tap-text "OK"; sleep 2
 act RulesActivity
 add_rule() {
   $UI tap-text "Add rule"; sleep 2
-  $UI tap-edit 0; type_ "$1"
-  $UI tap-edit 1; [ -n "$2" ] && type_ "$2"
-  $UI tap-edit 2; type_ "$3"
-  $UI tap-edit 3; type_ "$4"
+  $UI tap-id name; type_ "$1"
+  $UI tap-id sender; [ -n "$2" ] && type_ "$2"
+  $UI tap-id text; type_ "$3"
+  $UI tap-id email; type_ "$4"
   $UI tap-text "Save"; sleep 2
 }
 add_rule "Bank" "BANK,3434" "OTP" "finance@example.com"
