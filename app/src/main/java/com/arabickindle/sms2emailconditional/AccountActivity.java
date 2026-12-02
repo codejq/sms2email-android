@@ -61,13 +61,13 @@ public class AccountActivity extends AppCompatActivity {
         host = findViewById(R.id.host); port = findViewById(R.id.port); security = findViewById(R.id.security);
 
         for (int i = 0; i < SECURITY.length; i++) {
-            Chip c = new Chip(this, null, com.google.android.material.R.attr.chipChoiceStyle);
+            Chip c = (Chip) getLayoutInflater().inflate(R.layout.chip_choice, security, false);
             c.setId(View.generateViewId()); c.setText(SECURITY_LABEL[i]); c.setTag(SECURITY[i]); c.setCheckable(true);
             security.addView(c);
         }
         ChipGroup providers = findViewById(R.id.providers);
         for (Provider p : PROVIDERS) {
-            Chip c = new Chip(this, null, com.google.android.material.R.attr.chipChoiceStyle);
+            Chip c = (Chip) getLayoutInflater().inflate(R.layout.chip_choice, providers, false);
             c.setId(View.generateViewId()); c.setText(p.label); c.setTag(p); c.setCheckable(true);
             c.setOnClickListener(v -> select(p, true));
             providers.addView(c);
