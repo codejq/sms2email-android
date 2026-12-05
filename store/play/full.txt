@@ -4,7 +4,7 @@ SMS 2 Email forwards the SMS messages you receive to email, automatically, throu
 Choose Gmail, Outlook / Hotmail, Yahoo, Zoho or any SMTP server, paste an app password, and send a test email. Step-by-step help is built in.
 
 🔀 Conditional rules
-Route messages by sender or by words in the text: bank OTPs to finance@, support requests to the help desk, everything else to you. Several addresses per rule are supported.
+Route messages by sender or by words in the text: orders to sales@, support requests to the help desk, everything else to you. Several addresses per rule are supported.
 
 🔋 Battery friendly (new in 3.0)
 No background service and no polling. Android wakes the app only when an SMS arrives; sending waits for the network and retries automatically.
