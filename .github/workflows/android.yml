@@ -75,7 +75,7 @@ jobs:
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_JSON_KEY }}
           packageName: com.arabickindle.sms2emailconditional
-          releaseFiles: app/build/outputs/bundle/release/app-release.aab
+          releaseFiles: app/build/outputs/apk/release/app-release.apk  # published as an APK on Play (no Play App Signing)
           track: production
           status: completed
 
