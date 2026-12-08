@@ -30,7 +30,7 @@ public class SmsListener extends NotificationListenerService {
     @Override public void onNotificationPosted(StatusBarNotification sbn) {
         String pkg = sbn.getPackageName();
         // Debug builds also accept "adb shell cmd notification post" (emulator tests).
-        boolean demo = BuildConfig.DEBUG && "com.android.shell".equals(pkg);
+        boolean demo = (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 && "com.android.shell".equals(pkg);
         if (!demo && !messagingApp(pkg)) return;
         Prefs prefs = new Prefs(this);
         if (!prefs.enabled()) return;
