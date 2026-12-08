@@ -20,7 +20,11 @@ def tap(n):
 
 cmd = sys.argv[1]
 for attempt in range(6):
-    ns = list(nodes(dump()))
+    xml = dump()
+    if "responding" in xml:   # system ANR dialog (slow CI emulator): wait it out
+        w = [n for n in nodes(xml) if n["text"] == "Wait"]
+        if w: tap(w[0]); time.sleep(2); xml = dump()
+    ns = list(nodes(xml))
     if cmd == "list":
         for n in ns:
             if n["text"] or n["desc"]: print(n)

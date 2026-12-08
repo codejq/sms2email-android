@@ -11,6 +11,8 @@ adb shell settings put system screen_off_timeout 1800000
 # No soft keyboard: "input text" still types into the focused field.
 for pkg in $(adb shell ime list -s | tr -d '\r' | cut -d/ -f1); do adb shell pm disable-user --user 0 "$pkg"; done
 adb shell ime list -s
+# Let the system settle (slow CI emulator) before driving the UI.
+adb shell am start -n "$PKG/.MainActivity"; sleep 20
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; }
 type_() { adb shell input text "$(echo "$1" | sed 's/ /%s/g')"; }
 up() { adb shell input swipe 540 1700 540 700 300; sleep 1; }
@@ -80,6 +82,7 @@ adb emu sms send 5550123 "Hi, I need help with my order 1042, please call me."
 sleep 5
 adb emu sms send 5550199 "Meeting moved to 4 pm today."
 sleep 20
+adb shell dumpsys notification --noredact | grep -E 'pkg=|android.title=|android.text=' | head -40
 act LogActivity; shot 07_activity 3
 for t in "482913" "order 1042" "4 pm"; do grep -q "$t" smtp.log && echo "RESULT mail '$t': OK" || echo "RESULT mail '$t': FAIL"; done
 act MainActivity; shot 08_home_counts 3

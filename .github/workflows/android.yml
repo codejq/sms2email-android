@@ -108,7 +108,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
-          target: google_apis
+          target: google_apis_playstore   # includes Google Messages as the default SMS app
           arch: x86_64
           profile: pixel_6
           disable-animations: true
