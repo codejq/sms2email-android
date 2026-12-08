@@ -16,14 +16,16 @@
     <string name="rules_summary_rules">Only messages that match a rule · %1$d rules</string>
     <string name="log">Activity</string>
     <string name="log_summary">%1$d sent · %2$d waiting · %3$d failed</string>
-    <string name="home_note">Only messages received after you turn on forwarding are sent. The app never reads your SMS inbox, never sends SMS, and sends email only through your own account. Your password is encrypted on this device.</string>
+    <string name="home_note">Only messages that arrive after you turn on forwarding are sent. SMS 2 Email has no SMS permission: it never opens your SMS inbox, never sends SMS and never makes calls. It reads only the notifications of your messaging app and sends email only through your own account. Your password is encrypted on this device.</string>
 
-    <string name="disclosure_title">Allow SMS 2 Email to receive SMS</string>
-    <string name="disclosure_text">To forward messages, SMS 2 Email reads the text and sender of each SMS you receive from now on, and sends it by email to the address(es) you choose, through the email account you set up.\n\nThe messages are not sent to us or to anyone else, and are not used for ads. You can turn forwarding off at any time.</string>
+    <string name="disclosure_title">Allow SMS 2 Email to read message notifications</string>
+    <string name="disclosure_text">To forward your texts, SMS 2 Email needs Notification access. It reads the sender and text of the new-message notifications shown by your messaging app (Google Messages, Samsung Messages or your default SMS app) from now on. Notifications from every other app are ignored.
+
+Matching messages are emailed to the address(es) you choose through your own email account. They are not sent to us or to anyone else, and are not used for ads. You can turn forwarding off or remove the access at any time.
+
+On the next screen, find SMS 2 Email and allow access.</string>
     <string name="agree">Agree and continue</string>
     <string name="not_now">Not now</string>
-    <string name="perm_denied">SMS permission is needed to forward messages.</string>
-    <string name="open_settings">Settings</string>
 
     <string name="step_provider">1. Your email service</string>
     <string name="step_login">2. Sign in</string>
@@ -96,4 +98,5 @@
     <string name="from_name_help">Shown as the sender in your inbox, e.g. \"Office SMS\".</string>
     <string name="numbered">Number each email subject</string>
     <string name="numbered_help">Adds [#1], [#2] … up to [#5000], then starts again, so Gmail shows every message separately instead of grouping them.</string>
+    <string name="find_in_list">Find SMS 2 Email in the list and allow access</string>
 </resources>

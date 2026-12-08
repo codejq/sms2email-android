@@ -20,14 +20,17 @@ public final class Db extends SQLiteOpenHelper {
         return instance;
     }
 
-    private Db(Context c) { super(c, "sms2email.db", null, 1); }
+    private Db(Context c) { super(c, "sms2email.db", null, 2); }
 
     @Override public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE rules(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, sender TEXT, text TEXT, email TEXT, enabled INTEGER DEFAULT 1)");
         db.execSQL("CREATE TABLE log(id INTEGER PRIMARY KEY AUTOINCREMENT, time INTEGER, sender TEXT, body TEXT, email TEXT, status TEXT, error TEXT, attempts INTEGER DEFAULT 0)");
+        seen(db);
     }
 
-    @Override public void onUpgrade(SQLiteDatabase db, int o, int n) { }
+    private static void seen(SQLiteDatabase db) { db.execSQL("CREATE TABLE IF NOT EXISTS seen(k TEXT PRIMARY KEY, time INTEGER)"); }
+
+    @Override public void onUpgrade(SQLiteDatabase db, int o, int n) { if (o < 2) seen(db); }
 
     // ---- rules ----
     public static final class Rule {
@@ -69,6 +72,15 @@ public final class Db extends SQLiteOpenHelper {
     }
 
     public void deleteRule(long id) { getWritableDatabase().delete("rules", "id=?", new String[]{String.valueOf(id)}); }
+
+    /** True the first time a message key is seen; keys older than 3 days are dropped. */
+    public boolean firstTime(String key) {
+        ContentValues v = new ContentValues();
+        v.put("k", key); v.put("time", System.currentTimeMillis());
+        boolean fresh = getWritableDatabase().insertWithOnConflict("seen", null, v, SQLiteDatabase.CONFLICT_IGNORE) != -1;
+        if (fresh) getWritableDatabase().execSQL("DELETE FROM seen WHERE time < " + (System.currentTimeMillis() - 3L * 24 * 3600 * 1000));
+        return fresh;
+    }
 
     // ---- log ----
     public static final class Entry {

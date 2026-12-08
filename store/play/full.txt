@@ -6,14 +6,15 @@ Choose Gmail, Outlook / Hotmail, Yahoo, Zoho or any SMTP server, paste an app pa
 🔀 Conditional rules
 Route messages by sender or by words in the text: orders to sales@, support requests to the help desk, everything else to you. Several addresses per rule are supported.
 
-🔋 Battery friendly (new in 3.0)
-No background service and no polling. Android wakes the app only when an SMS arrives; sending waits for the network and retries automatically.
+🔋 Battery friendly
+No polling. Android tells the app when a new message notification arrives; sending waits for the network and retries automatically.
 
 📋 Activity log
 See what was sent, what is waiting and what failed – and retry with one tap.
 
 🔒 Private
-• Only the SMS-receive permission: the app never reads your SMS inbox and never sends SMS.
+• No SMS permission (new in 3.1): texts are read from your messaging app's notifications (Google Messages, Samsung Messages or your default SMS app) with Notification access you grant. Other apps' notifications are ignored.
+• The app never opens your SMS inbox, never sends SMS and never makes calls.
 • Messages go directly from your phone to your own email provider – never to us.
 • Your password is encrypted on the device. No ads, no tracking.
 

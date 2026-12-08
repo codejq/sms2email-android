@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Store screenshots + a demo video (for the Play SMS permission declaration).
+# Store screenshots + a demo video. No SMS permission: texts are read from the
+# default SMS app's notifications, so the emulator SMS goes through Notification access.
 # A local SMTP server runs on the CI host (10.0.2.2:2525) so forwarding really succeeds.
 set -x
 OUT=screenshots; mkdir -p "$OUT"
@@ -57,11 +58,20 @@ add_rule "Bank" "BANK,3434" "OTP" "finance@example.com"
 add_rule "Support" "" "help,support" "support@example.com"
 shot 04_rules 2
 
-# Turn on: prominent disclosure, then the system permission dialog.
+# Turn on: prominent disclosure, then Settings > Notification access.
 act MainActivity
 $UI tap-cls Switch; shot 05_disclosure 3
-$UI tap-text "Agree"; sleep 3
-$UI tap-text "Allow"; shot 06_on 4
+$UI tap-text "Agree"; sleep 4
+shot 05b_access_list 1
+$UI tap-text "SMS 2 Email"; sleep 3
+$UI tap-cls Switch; sleep 2
+$UI tap-text "Allow"; sleep 2
+shot 05c_access_allowed 1
+# Fallback if the Settings layout differs on this image.
+adb shell cmd notification allowed_listeners | grep -q "$PKG" || adb shell cmd notification allow_listener "$PKG/$PKG.SmsListener"
+adb shell cmd notification allowed_listeners
+act MainActivity; shot 06_on 3
+echo "default SMS app: $(adb shell settings get secure sms_default_application)"
 
 # Incoming SMS from the emulator console.
 adb emu sms send 3434 "BANK: Your OTP is 482913. Do not share it."
@@ -71,6 +81,7 @@ sleep 5
 adb emu sms send 5550199 "Meeting moved to 4 pm today."
 sleep 20
 act LogActivity; shot 07_activity 3
+for t in "482913" "order 1042" "4 pm"; do grep -q "$t" smtp.log && echo "RESULT mail '$t': OK" || echo "RESULT mail '$t': FAIL"; done
 act MainActivity; shot 08_home_counts 3
 
 sleep 4

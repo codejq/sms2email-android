@@ -1,8 +1,6 @@
 package com.arabickindle.sms2emailconditional;
 
-import android.Manifest;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -10,10 +8,8 @@ import android.widget.PopupMenu;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
+import androidx.core.app.NotificationManagerCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.materialswitch.MaterialSwitch;
@@ -23,15 +19,6 @@ public class MainActivity extends AppCompatActivity {
     private Prefs prefs;
     private MaterialSwitch enabled;
     private boolean binding;
-
-    private final ActivityResultLauncher<String> askSms = registerForActivityResult(
-            new ActivityResultContracts.RequestPermission(), granted -> {
-                if (granted) { prefs.setEnabled(true); SendWorker.enqueue(this); }
-                else Snackbar.make(findViewById(R.id.root), R.string.perm_denied, Snackbar.LENGTH_LONG)
-                        .setAction(R.string.open_settings, v -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                Uri.fromParts("package", getPackageName(), null)))).show();
-                refresh();
-            });
 
     @Override protected void onCreate(Bundle b) {
         EdgeToEdge.enable(this);
@@ -54,8 +41,8 @@ public class MainActivity extends AppCompatActivity {
 
     @Override protected void onResume() { super.onResume(); refresh(); }
 
-    private boolean hasSms() {
-        return ContextCompat.checkSelfPermission(this, Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED;
+    private boolean hasAccess() {
+        return NotificationManagerCompat.getEnabledListenerPackages(this).contains(getPackageName());
     }
 
     private void toggle(boolean on) {
@@ -65,19 +52,23 @@ public class MainActivity extends AppCompatActivity {
             startActivity(new Intent(this, AccountActivity.class));
             return;
         }
-        if (hasSms()) { prefs.setEnabled(true); refresh(); return; }
+        if (hasAccess()) { prefs.setEnabled(true); refresh(); return; }
         // Prominent disclosure before the runtime permission request.
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.disclosure_title)
                 .setMessage(R.string.disclosure_text)
                 .setCancelable(false)
-                .setPositiveButton(R.string.agree, (d, w) -> { prefs.setDisclosureAccepted(); askSms.launch(Manifest.permission.RECEIVE_SMS); })
+                .setPositiveButton(R.string.agree, (d, w) -> {
+                    prefs.setDisclosureAccepted(); prefs.setEnabled(true);
+                    Snackbar.make(findViewById(R.id.root), R.string.find_in_list, Snackbar.LENGTH_LONG).show();
+                    startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
+                })
                 .setNegativeButton(R.string.not_now, (d, w) -> refresh())
                 .show();
     }
 
     private void refresh() {
-        boolean on = prefs.enabled() && hasSms() && prefs.configured();
+        boolean on = prefs.enabled() && hasAccess() && prefs.configured();
         binding = true; enabled.setChecked(on); binding = false;
         ((TextView) findViewById(R.id.statusTitle)).setText(on ? R.string.status_on : R.string.status_off);
         ((TextView) findViewById(R.id.statusText)).setText(on ? R.string.status_on_text
